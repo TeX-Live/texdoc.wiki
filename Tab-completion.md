@@ -1,4 +1,4 @@
-If you want to use simple shell completion like:
+If you want to use simple tab completion like:
 
 ```shell
 $ texdoc bx[Tab]
