@@ -8,14 +8,20 @@ bxcalc  bxdpx-beamer  bxeepic      bxjalipsum  bxjscls     bxorigcapt  bxpdfver
 
 try to write the following line to your `.bashrc` or `.zshrc`:
 
-* for bash (thanks: [Norbert](http://tug.org/pipermail/texdoc/2018q2/000449.html))
+* for
 
 ```sh
-complete -W "$(grep ^name $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb|grep -v '\.'|awk '{print$2}')" texdoc
+complete -W "$(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb)" texdoc
 ```
 
-* for zsh (thanks: [Paulo](http://tug.org/pipermail/texdoc/2018q2/000455.html))
+* for zsh
 
 ```sh
-compctl -k "(($(grep ^name $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb | grep -v '\.' | awk '{print $2}' | tr '\n' ' ')))" texdoc
+compctl -k "(($(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb)))" texdoc
 ```
+
+Sources:
+
+  - [first bash version](http://tug.org/pipermail/texdoc/2018q2/000449.html)
+  - [first zsh version](http://tug.org/pipermail/texdoc/2018q2/000455.html)
+  - [suggestion for improvement using awk](http://tug.org/pipermail/texdoc/2018q2/000463.html)
