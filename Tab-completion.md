@@ -8,7 +8,7 @@ bxcalc  bxdpx-beamer  bxeepic      bxjalipsum  bxjscls     bxorigcapt  bxpdfver
 
 try to write the following line to your `.bashrc` or `.zshrc`:
 
-* for
+* for bash
 
 ```sh
 complete -W "$(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb)" texdoc
