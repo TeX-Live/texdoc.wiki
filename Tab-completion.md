@@ -16,6 +16,10 @@ complete -W "$(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/
 
 * for zsh
 
+A complete function written by a Texdoc author is available from [gist](https://gist.github.com/wtsnjp/07d2b4acb04d5286d12d10d6021c2716).
+
+Simpler version is here:
+
 ```sh
 compctl -k "(($(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb)))" texdoc
 ```
