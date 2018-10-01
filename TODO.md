@@ -1,21 +1,30 @@
-# Documents not included in TeX Live
+## Finding documents outside TeX Live
 
-## Method 1
+Currently, Texdoc has only limitted feature to access documents outside Texdoc; it is able to find documents in `TEXDOCS` but it is not perfect. Some discussions related to this problem are in [issue #17](https://github.com/TeX-Live/texdoc/issues/17), so if you have any idea or suggestion, please leave comments there.
 
-A variety of alias to specify absolute path. Allow to write `texdoc.cnf`
-something like:
+Followings are some *concrete* plans:
+
+### Alias variant (`alias*`)
+
+A variety of alias to specify absolute path. Possible syntax in `texdoc.cnf`:
 
 ```
 alias* foo = /path/to/your/foobar.pdf
 ```
 
-## Method 2
+This feature will allow users to access documents which they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
 
-Make it possible to specify particular directory (e.g. `~/texdoc`) and search
-the documents in the directory with ordinal way.
-([Frank's suggestion](https://github.com/latex3/latex3/issues/384#issuecomment-344206155))
+## Debug outputs reproducibility
 
-# Scoring overhaul
+Texdoc has limited reproducibility for its debug outputs. This is basically due to the specification of Lua's tables (the order of table items are not stable at all). This could possibly make it difficult to debug Texdoc (well, our test scripts in the [spec](https://github.com/TeX-Live/texdoc/tree/master/spec) directory are doing fine under this specification at this point).
+
+It is possible to make the output stable by sorting internal tables. However, sorting in lexicographical order is not essential for Texdoc function (i.e., searching, scoring, and determining which documents to show) and it is not worth spending time and caluculation resources just for making debug output stable (because only a tiny few people in the world debugs Texdoc).
+
+We should address this problem by using ordered data structure for storing document lists (again, it don't have to be in lexicographical order. All we need is order-stable data structure). This solution is ideal because it will not add unnecessary calculation process.
+
+cf. [issue #24](https://github.com/TeX-Live/texdoc/issues/24)
+
+## Scoring overhaul
 
 Good package (either from the tlpdb or directory name) should be much more
 important for scoring. E.g.
@@ -37,16 +46,16 @@ aliases.)
 
 See aliases marked `XXX` in `texdoc.cnf`.
 
-# Using tlpdb
+## Using tlpdb
 
 There are some ideas to make this better:
 
 * Using `texlive/tlpdb.tlu` for tlpdb reading
 * Make the parsing faster so that the no cache file is needed
 
-# Misc
+## Misc
 
-* Wirte many test scripts (for internal functions as well)
+* Add complehensive test scripts
 * Make the list of good and/or bad comments from the catalogue configurable?
   * Currently, "readme" is only hard-coded as "bad"
   * e.g. "package documentation" might get a bonus
@@ -54,7 +63,7 @@ There are some ideas to make this better:
   * cf. Some people want to search document by macro name
 * Try to guess which `*.tex` files are examples and allow them?
 
-# Notes by former maintainer ([mpg](https://github.com/mpg))
+## Notes by former maintainer ([mpg](https://github.com/mpg))
 
 ```
 New options
