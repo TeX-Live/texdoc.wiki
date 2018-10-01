@@ -53,6 +53,12 @@ There are some ideas to make this better:
 * Using `texlive/tlpdb.tlu` for tlpdb reading
 * Make the parsing faster so that the no cache file is needed
 
+## Documentation (texdoc.pdf) readability
+
+The documentation of Texdoc (namely, texdoc.pdf) is desined by the former maintainer ([mpg](https://github.com/mpg)). Respecting that fact, we keep the design for now, but some people might think it is not so much readable (e.g., is it suitable to use a sans-selif font for the text?).
+
+We know that it is extremely difficult to make a design which is agreed by all people in the world (and in addition to that, I am not a professional designer), so it will take a while to change the desing of the document, but still we should try to make the document more redable for many people.
+
 ## Misc
 
 * Add complehensive test scripts
