@@ -14,6 +14,14 @@ alias* foo = /path/to/your/foobar.pdf
 
 This feature will allow users to access documents which they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
 
+## Getting documents from CTAN mirrors
+
+Some TeX Live users install TeX Live without documentation. For those users, current Texdoc is useless at all.
+
+Then, how about implementing a feature to download a document on demand if the document does not exist in the local TEXMFs? I first thought that this is meaningless because it requires the Internet connection; thus, it is far better for the users who can always use (good) newtworks to search with Google (or whatever). But if we cache the document once downloaded, doesn't it make the feature useful?
+
+The problem here is that the versions of the documents and those of the actual packages installed in the local TEXMFs could be different. Can we ignore that difference?
+
 ## Debug outputs reproducibility
 
 Texdoc has limited reproducibility for its debug outputs. This is basically due to the specification of Lua's tables (the order of table items are not stable at all). This could possibly make it difficult to debug Texdoc (well, our test scripts in the [spec](https://github.com/TeX-Live/texdoc/tree/master/spec) directory are doing fine under this specification at this point).
