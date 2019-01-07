@@ -12,7 +12,7 @@ A variety of alias to specify absolute path. Possible syntax in `texdoc.cnf`:
 alias* foo = /path/to/your/foobar.pdf
 ```
 
-This feature will allow users to access documents which they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
+This feature will allow users to access documents which they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree. It will also be helpful to make the standard configuration to point some document which have "general" name like README (see [#36](https://github.com/TeX-Live/texdoc/issues/36)).
 
 ## Getting documents from CTAN mirrors
 
