@@ -1,40 +1,30 @@
 ## Finding documents outside TeX Live
 
-Currently, Texdoc has only limitted feature to access documents outside Texdoc; it is able to find documents in `TEXDOCS` but it is not perfect. Some discussions related to this problem are in [issue #17](https://github.com/TeX-Live/texdoc/issues/17), so if you have any idea or suggestion, please leave comments there.
+Currently, Texdoc has only limited features to access documents outside Texdoc; it is able to find documents in `TEXDOCS` but it is not perfect. Some discussions related to this problem are in [issue #17](https://github.com/TeX-Live/texdoc/issues/17), so if you have any ideas or suggestions, please leave comments there.
 
-Followings are some *concrete* plans:
+### Possible solution: alias variant (`alias*`)
 
-### Alias variant (`alias*`)
-
-A variety of alias to specify absolute path. Possible syntax in `texdoc.cnf`:
+A variety of alias to specify an absolute path. Possible syntax in `texdoc.cnf`:
 
 ```
 alias* foo = /path/to/your/foobar.pdf
 ```
 
-This feature will allow users to access documents which they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
-
-## Getting documents from CTAN mirrors
-
-Some TeX Live users install TeX Live without documentation. For those users, current Texdoc is useless at all.
-
-Then, how about implementing a feature to download a document on demand if the document does not exist in the local TEXMFs? I first thought that this is meaningless because it requires the Internet connection; thus, it is far better for the users who can always use (good) newtworks to search with Google (or whatever). But if we cache the document once downloaded, doesn't it make the feature useful?
-
-The problem here is that the versions of the documents and those of the actual packages installed in the local TEXMFs could be different. Can we ignore that difference?
+This feature will allow users to access documents that they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
 
 ## Debug outputs reproducibility
 
-Texdoc has limited reproducibility for its debug outputs. This is basically due to the specification of Lua's tables (the order of table items are not stable at all). This could possibly make it difficult to debug Texdoc (well, our test scripts in the [spec](https://github.com/TeX-Live/texdoc/tree/master/spec) directory are doing fine under this specification at this point).
+Texdoc has limited reproducibility for its debug outputs. This is basically due to the specification of Lua's tables (the order of table items is not stable at all). This could possibly make it difficult to debug Texdoc (well, our test scripts in the [spec](https://github.com/TeX-Live/texdoc/tree/master/spec) directory are doing fine under this specification at this point).
 
-It is possible to make the output stable by sorting internal tables. However, sorting in lexicographical order is not essential for Texdoc function (i.e., searching, scoring, and determining which documents to show) and it is not worth spending time and caluculation resources just for making debug output stable (because only a tiny few people in the world debugs Texdoc).
+It is possible to make the output stable by sorting internal tables. However, sorting in lexicographical order is not essential for the Texdoc function (i.e., searching, scoring, and determining which documents to show) and it is not worth spending time and calculation resources just for making debug output stable (because only a tiny few people in the world debugs Texdoc).
 
-We should address this problem by using ordered data structure for storing document lists (again, it don't have to be in lexicographical order. All we need is order-stable data structure). This solution is ideal because it will not add unnecessary calculation process.
+We should address this problem by using an ordered data structure for storing document lists (again, it doesn't have to be in lexicographical order. All we need is an order-stable data structure). This solution is ideal because it will not add unnecessary calculation processes.
 
 cf. [issue #24](https://github.com/TeX-Live/texdoc/issues/24)
 
 ## Scoring overhaul
 
-Good package (either from the tlpdb or directory name) should be much more
+A good package (either from the tlpdb or directory name) should be much more
 important for scoring. E.g.
 
 * With `texdoc article`
@@ -63,18 +53,18 @@ There are some ideas to make this better:
 
 ## Documentation (texdoc.pdf) readability
 
-The documentation of Texdoc (namely, texdoc.pdf) is desined by the former maintainer ([mpg](https://github.com/mpg)). Respecting that fact, we keep the design for now, but some people might think it is not so much readable (e.g., is it suitable to use a sans-selif font for the text?).
+The documentation of Texdoc (namely, texdoc.pdf) is designed by the former maintainer ([mpg](https://github.com/mpg)). Respecting that fact, we keep the design for now, but some people might think it is not so readable (e.g., is it suitable to use a sans-serif font for the text?).
 
-We know that it is extremely difficult to make a design which is agreed by all people in the world (and in addition to that, I am not a professional designer), so it will take a while to change the desing of the document, but still we should try to make the document more redable for many people.
+We know that it is extremely difficult to make a design that is agreed upon by all people in the world (and in addition to that, I am not a professional designer), so it will take a while to change the design of the document, but still, we should try to make the document more readable for many people.
 
 ## Misc
 
-* Add complehensive test scripts
-* Make the list of good and/or bad comments from the catalogue configurable?
+* Add comprehensive test scripts
+* Make the list of good and/or bad comments from the catalog configurable?
   * Currently, "readme" is only hard-coded as "bad"
   * e.g. "package documentation" might get a bonus
 * Provide interfaces for Plug-ins?
-  * cf. Some people want to search document by macro name
+  * cf. Some people want to search documents by the macro name
 * Try to guess which `*.tex` files are examples and allow them?
 
 ## Notes by former maintainer ([mpg](https://github.com/mpg))
