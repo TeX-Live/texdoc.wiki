@@ -12,6 +12,10 @@ alias* foo = /path/to/your/foobar.pdf
 
 This feature will allow users to access documents that they want to open via Texdoc, but cannot find the right position for it in a TEXMF tree.
 
+## Query substitution
+
+The alias function is to register "a query to a document" pointers and not provide "a query to another query" substitution. Therefore, it is naturally weak against changes in the doc trees. I also sometimes want to have the latter function. And this might better be implemented as a different function from the alias function.
+
 ## Debug outputs reproducibility
 
 Texdoc has limited reproducibility for its debug outputs. This is basically due to the specification of Lua's tables (the order of table items is not stable at all). This could possibly make it difficult to debug Texdoc (well, our test scripts in the [spec](https://github.com/TeX-Live/texdoc/tree/master/spec) directory are doing fine under this specification at this point).
