@@ -20,7 +20,8 @@ First, bump the version:
 
 ```shell
 NEW_TEXDOC_VERSION=<new version>
-rake bump_version $NEW_TEXDOC_VERSION
+rake bump_version -- $NEW_TEXDOC_VERSION
+git add -A
 git commit -m "bump version to $NEW_TEXDOC_VERSION"
 git tag v$NEW_TEXDOC_VERSION
 git push
