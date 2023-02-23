@@ -1,3 +1,7 @@
+Version 4.0 and later Texdoc can provide a shell completion function via the `--print-completion` action. Please refer to the appropriate section of the Texdoc manual for more information on this feature. This page describes only outdated information.
+
+***
+
 If you want to use simple tab completion like:
 
 ```shell
@@ -18,7 +22,7 @@ complete -W "$(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/
 
 A complete function written by a Texdoc author is available from [gist](https://gist.github.com/wtsnjp/07d2b4acb04d5286d12d10d6021c2716).
 
-Simpler version is here:
+A simpler version is here:
 
 ```sh
 compctl -k "(($(awk '/^name[^.]*$/ {print $2}' $(kpsewhich -var-value TEXMFROOT)/tlpkg/texlive.tlpdb)))" texdoc
